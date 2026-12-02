@@ -1,87 +1,74 @@
 # OPT Career Intelligence Agent
 
-An agentic AI tool that helps international students on F-1 OPT/STEM OPT find jobs that will actually sponsor their visa — grounded in real USCIS H-1B government data.
+A job search assistant for international students on F-1 OPT and STEM OPT. It finds openings for your role and city, then checks each employer against the U.S. government's record of H-1B petitions, so you can see which companies have actually sponsored visas before you apply.
 
-**Live app:** https://opt-career-intelligence-agent.streamlit.app/
+Live app: https://opt-career-intelligence-agent.streamlit.app/
+
+## Why I built it
+
+Most students on OPT apply to companies that have never sponsored a visa, because nothing on a job posting tells them. That made my own search much harder than it needed to be. The information is public, in USCIS filings, but not in a form anyone can use while applying to dozens of jobs.
 
 ## What it does
 
-You enter your profile (visa status, skills, experience, target role and city) and optionally upload your resume. An autonomous agent then:
-1. Searches live job postings for your role and city
-2. Looks up each company's **real H-1B petition history** from USCIS FY2026 data
-3. Scores each job for fit against your profile
-4. Returns a comparison table ranking jobs by fit and real sponsorship likelihood, plus a personalized strategy
+You enter your visa status, skills, experience, target role and city, and can upload your resume. The agent then:
 
-## Who it's for
+1. searches live job postings for that role and city,
+2. looks up each employer's H-1B petition history in the USCIS data,
+3. scores each job against your profile,
+4. returns a table that ranks the jobs by fit and sponsorship record, with a short strategy for your situation.
 
-International students on F-1 OPT/STEM OPT who waste time applying to companies that will never sponsor them. This matters to me because it made my job search experience brutal, and I want to make this experience seamless for students and professionals like us.
+## How it works
 
-## System architecture
+The model (openai/gpt-oss-120b, served by Groq) decides which tools to call and when. It has three:
 
-- **Model:** Llama 3.3 70B (via Groq) — drives all decisions and tool calls
-- **Search tool:** Tavily API — live job postings
-- **Sponsorship tool:** local lookup against real USCIS H-1B Employer Data Hub (FY2026, 36,631 employers)
-- **Resume tool:** PDF text extraction via pypdf
-- **Frontend/deploy:** Streamlit + Streamlit Community Cloud
+- `search_jobs(role, city)` searches live postings through the Tavily API.
+- `check_sponsorship(company_name)` looks the employer up in the USCIS H-1B Employer Data Hub file for FY2026 (36,631 employers, included in this repo) and returns its approvals, denials and approval rate.
+- `analyze_resume()` reads the uploaded PDF with pypdf so the advice fits the person.
 
-The agent runs an OpenAI-style tool-calling loop. The model — not hardcoded Python — decides which tools to call, when, and how many times.
+The answers come from three places the model could not know on its own: the live postings, the USCIS data, and the student's own profile and resume. The app runs on Streamlit Community Cloud.
 
-## What's agentic about it
+## Prompts
 
-The model receives the user request and autonomously decides to call `search_jobs`, then decides to call `check_sponsorship` for each company it finds, reads the results, and decides when it has enough to write the final report. The execution loop in `app.py` provides the tools; the model is in the driver's seat. If you replaced the model with if-statements, the system could not adapt its tool use to different searches — so this passes the agentic test.
+The first prompt only asked for matching jobs, and sponsorship never came up. The second added sponsorship and the student's profile, but the agent often skipped the sponsorship lookup and guessed. The final version requires a lookup for every company it finds and a fixed table format, so every rating comes from the data.
 
-## The three tools (MCP)
+## Testing
 
-**search_jobs(role, city)** — queries Tavily for live postings. Returns titles, URLs, and snippets the model could not know from training.
+`evaluation/eval_real.py` checks `check_sponsorship` against 10 companies whose sponsorship record is known. It gets 8 of 10 right. Amazon (4,102 approvals), Microsoft (2,273) and Deloitte (1,359) are rated correctly. The two misses show real limits of looking companies up by name:
 
-**check_sponsorship(company_name)** — looks up a company in the real USCIS H-1B dataset and returns actual approval counts, denial counts, and approval rate. This is grounded government data, not an estimate.
+- Dice is a job board, so I expected no sponsorship, but it does file H-1B petitions (13 approvals). The tool was right and my expectation was wrong.
+- Coca-Cola files under several legal entity names, so a search on the brand name finds only part of its record.
 
-**analyze_resume()** — extracts text from the uploaded PDF so recommendations are personalized.
+(`evaluation/results.json` holds the score from an earlier test against a hand-made list, which this file replaced.)
 
-## Grounding
+Before release I also checked the agent's answers against the source data. In some cases it gave confident advice that would have been unsafe for a student's visa status, so I added rules to the prompt to stop that before anyone used it.
 
-The model is grounded by three real sources it could never get from pretraining: the user's profile, their uploaded resume, live Tavily job search, and — most importantly — the real USCIS H-1B petition dataset bundled in this repo.
+## What changed from my first draft
 
-## Prompt engineering (three versions)
+My first version of `check_sponsorship` was a hard-coded list of 11 companies. My instructor pointed out that it was a mock, so I replaced it with the USCIS data, rewrote the evaluation, moved from OpenAI to Groq, added the comparison table and added retries for rate limits. BUILD_LOG.md has the full history.
 
-**v1:** "Find jobs matching the user's role." → Too generic, no sponsorship focus.
+Groq retired the Llama 3.3 70B model the app first used in August 2026, so in December 2026 I moved the app to openai/gpt-oss-120b.
 
-**v2:** Added sponsorship focus, visa awareness, and profile grounding. → Better matching, but the agent often skipped the sponsorship tool and guessed.
+## Limits
 
-**v3 (final):** Added a required workflow that forces the agent to call check_sponsorship for every company, plus a strict comparison-table output format. → The agent now reliably uses real data for every company and produces a scannable report.
+- Sponsorship ratings are only as good as the employer names in the search results. Job boards such as Dice and OPTnation post for other companies.
+- Companies that file under a different legal name can be missed.
+- The USCIS file is a quarterly snapshot, so it shows sponsorship history, not this week's hiring.
 
-## Evaluation (honest)
+## Run it yourself
 
-I tested `check_sponsorship` against 10 real companies with known sponsorship reality (`evaluation/eval_real.py`).
-
-**Result: 8/10 (80%) accuracy.**
-
-The two misses were informative, not hidden failures:
-- **Dice** — I expected RED (it's a job board) but it correctly returned GREEN; the company genuinely files H-1Bs.
-- **Coca-Cola** — returned YELLOW instead of RED because it files under multiple legal entity names, a known limitation of name-based lookup.
-
-I deliberately kept this at an honest 80% rather than engineering a fake 100%. Real companies like Amazon (4,102 approvals), Microsoft (2,273), and Deloitte (1,359) all classified correctly with real numbers.
-
-## What changed from my draft
-
-My draft's `check_sponsorship` was a hardcoded list of 11 companies — a mock, not a real tool, and my instructor flagged it. I replaced it with the real USCIS dataset, rewrote the evaluation to be honest, switched from paid OpenAI to free Groq, added a comparison-table output, and added rate-limit retry handling. I also committed incrementally this time so the history shows real development. Full details in BUILD_LOG.md.
-
-## Limitations / what I'd fix with more time
-
-- The agent's sponsorship accuracy depends on the job search returning real employer names rather than job-board aggregators (Dice, OPTnation).
-- Companies filing under different legal names (the Coca-Cola problem) can be missed by name lookup.
-- The dataset is a quarterly snapshot, not real-time (which is fine for sponsorship history, but worth noting).
-
-## How to run it yourself
-
-1. Clone this repo
+1. Clone this repo.
 2. `pip install -r requirements.txt`
-3. Create `.streamlit/secrets.toml` with:
-GROQ_API_KEY = "your-key"
-TAVILY_API_KEY = "your-key" 
+3. Create `.streamlit/secrets.toml` with your own keys:
+
+   ```
+   GROQ_API_KEY = "your-key"
+   TAVILY_API_KEY = "your-key"
+   ```
+
 4. `streamlit run app.py`
 
-## Example interaction
+## Example
 
-Input: Data Analyst, New York, F-1 STEM OPT.
-The agent searched live postings, checked each company against USCIS data, and returned a table where Capital One (534 H-1B approvals, 99.3% approval rate) was rated GREEN / Apply Now, while job-board results with no petition history were rated RED / Skip.
+For a Data Analyst role in New York on F-1 STEM OPT, the agent found live postings, checked each employer, and rated Capital One (534 H-1B approvals, 99.3% approval rate) as a company to apply to now, while job-board listings with no petition history were rated as ones to skip.
+
+Cynthia Mutua

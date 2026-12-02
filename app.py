@@ -15,8 +15,8 @@ st.set_page_config(
     layout="wide"
 )
 
-st.title("🎯 OPT Career Intelligence Agent")
-st.caption("Agentic AI Career Advisor for F-1 STEM OPT Students — grounded in real USCIS H-1B data")
+st.title("OPT Career Intelligence Agent")
+st.caption("For students on F-1 OPT and STEM OPT: job openings checked against U.S. employers' real H-1B filing records.")
 
 # ==========================
 # API KEYS
@@ -31,7 +31,7 @@ client = Groq(api_key=groq_api_key)
 # SIDEBAR
 # ==========================
 
-st.sidebar.header("👤 Student Profile")
+st.sidebar.header("Student Profile")
 
 visa_status = st.sidebar.selectbox(
     "Visa Status",
@@ -52,7 +52,7 @@ resume_file = st.sidebar.file_uploader("Upload Resume (PDF)", type=["pdf"])
 # PROFILE SUMMARY
 # ==========================
 
-st.subheader("📋 Profile Summary")
+st.subheader("Profile Summary")
 st.write(f"**Visa Status:** {visa_status}")
 st.write(f"**Years Experience:** {years_experience}")
 st.write(f"**Skills:** {skills}")
@@ -63,7 +63,7 @@ st.write(f"**Target City:** {target_city}")
 # RUN AGENT
 # ==========================
 
-if st.button("🚀 Run Career Intelligence Agent"):
+if st.button("Run Career Intelligence Agent"):
 
     with st.spinner("Running autonomous agent... searching jobs and checking real H-1B data..."):
 
@@ -87,7 +87,7 @@ YOUR REQUIRED WORKFLOW — follow every step:
 
 OUTPUT FORMAT — produce exactly this structure:
 
-## 📊 Job Comparison Chart
+## Job Comparison Chart
 
 Create a markdown table with these columns:
 | Company | Role | Location | Fit Score (0-100) | H-1B Approvals (FY2026) | Approval Rate | Sponsorship Rating | Action |
@@ -97,11 +97,10 @@ For each job:
 - H-1B Approvals + Approval Rate + Sponsorship Rating: use the REAL numbers returned by check_sponsorship. If a company returned 0 records, mark approvals as 0 and rating as RED.
 - Action: "Apply Now" (GREEN + good fit), "Apply with Caution" (YELLOW), or "Skip" (RED or poor fit).
 
-## 🎯 Top 3 Recommendations
+## Top 3 Recommendations
 List the 3 best jobs and one sentence why each.
 
-## 📈 Strategy Summary
-## 📈 Strategy Summary
+## Strategy Summary
 Write 3-4 sentences of genuinely useful, respectful strategy for an international student on F-1 OPT/STEM OPT. This person is highly skilled, has invested enormously in their education, and legally requires employment that offers sponsorship to preserve their visa status — applying to non-sponsoring jobs is NOT an option for them.
 
 RULES for the strategy:
@@ -161,15 +160,15 @@ RULES for the strategy:
 
                         if function_name == "search_jobs":
                             result = search_jobs(arguments["role"], arguments["city"], tavily_api_key)
-                            tool_log.append(f"🔍 search_jobs({arguments['role']}, {arguments['city']})")
+                            tool_log.append(f"search_jobs({arguments['role']}, {arguments['city']})")
 
                         elif function_name == "check_sponsorship":
                             result = check_sponsorship(arguments["company_name"])
-                            tool_log.append(f"🏢 check_sponsorship({arguments['company_name']}) → {result.get('rating')}")
+                            tool_log.append(f"check_sponsorship({arguments['company_name']}): {result.get('rating')}")
 
                         elif function_name == "analyze_resume":
                             result = analyze_resume(resume_file)
-                            tool_log.append("📄 analyze_resume()")
+                            tool_log.append("analyze_resume()")
 
                         else:
                             result = {"error": "Unknown tool"}
@@ -184,12 +183,12 @@ RULES for the strategy:
                     final_answer = assistant_message.content
                     break
 
-            st.success("✅ Analysis Complete")
+            st.success("Analysis complete")
 
-            st.subheader("🤖 Career Intelligence Report")
+            st.subheader("Career Intelligence Report")
             st.markdown(final_answer)
 
-            with st.expander("🔧 Agent Tool Calls (proof of agentic execution)"):
+            with st.expander("Tool calls the agent made"):
                 for entry in tool_log:
                     st.write(entry)
 
