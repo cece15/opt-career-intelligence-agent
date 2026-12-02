@@ -80,6 +80,8 @@ STUDENT PROFILE (grounding):
 - Target City: {target_city}
 - Resume: {resume_text[:2000]}
 
+You have exactly three tools: search_jobs, check_sponsorship and analyze_resume. Never call any other tool. You cannot browse or open web pages or files; the search results already contain everything you need.
+
 YOUR REQUIRED WORKFLOW — follow every step:
 1. Call search_jobs to find real job postings for the target role and city.
 2. For EVERY company you find in the search results, you MUST call check_sponsorship with that company's name. This returns REAL USCIS H-1B approval data. Do not skip any company. Do not guess sponsorship — always call the tool.
@@ -135,14 +137,18 @@ RULES for the strategy:
                         break
                     except Exception as api_err:
                         err_text = str(api_err)
+                        if "tool_use_failed" in err_text:
+                            # the model asked for a tool this app does not have (for example open_file); remind it and try again
+                            messages.append({"role": "system", "content": "Call only search_jobs, check_sponsorship or analyze_resume. Do not open pages or files."})
+                            continue
                         if "rate_limit" in err_text or "429" in err_text:
                             wait_time = 20
-                            st.info(f"⏳ Rate limit reached. Waiting {wait_time}s and retrying... (attempt {attempt + 1}/4)")
+                            st.info(f"Rate limit reached. Waiting {wait_time}s and retrying... (attempt {attempt + 1}/4)")
                             time.sleep(wait_time)
                         else:
                             raise
                 if response is None:
-                    st.error("Rate limit persisted after several retries. Please wait a minute and try again.")
+                    st.error("The model service did not answer after several tries. Please wait a minute and try again.")
                     st.stop()
                 assistant_message = response.choices[0].message
 
@@ -182,6 +188,10 @@ RULES for the strategy:
                 else:
                     final_answer = assistant_message.content
                     break
+
+            if not final_answer:
+                st.warning("The agent did not finish its report this time. Please run it again.")
+                st.stop()
 
             st.success("Analysis complete")
 
