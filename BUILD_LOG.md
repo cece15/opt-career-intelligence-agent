@@ -19,7 +19,7 @@ Build an AI-powered career advisor for F-1 STEM OPT students that combines:
 * Evaluation
 * Deployment
 
-into a complete production-ready application.
+into one complete, deployed application.
 
 ---
 
@@ -41,7 +41,7 @@ The first version behaved like a traditional pipeline and did not demonstrate au
 
 ---
 
-# Build Log — OPT Career Intelligence Agent
+# Build Log: OPT Career Intelligence Agent
 
 This is the real story of how this project evolved, what broke, and how I fixed it.
 
@@ -57,9 +57,9 @@ I'm an international student on F-1 STEM OPT. The single most exhausting part of
 **Why Llama 3.3 70B specifically:** I first tried the smaller 8B model to save tokens when I hit rate limits. It was noticeably worse, it started labeling companies "Company A / Company B" instead of extracting real names. I switched back to 70B because accuracy of company extraction is the whole point.
 
 ## The biggest change: real sponsorship data
-My draft used a hardcoded list of ~11 "known sponsor" companies for check_sponsorship. My instructor correctly flagged this as a mock, not a real tool — if you replaced it with a lookup table, nothing would change.
+My draft used a hardcoded list of ~11 "known sponsor" companies for check_sponsorship. My instructor correctly flagged this as a mock, not a real tool, if you replaced it with a lookup table, nothing would change.
 
-So I replaced it with the **real USCIS H-1B Employer Data Hub dataset (FY2026)** — 36,631 real employers with actual approval and denial counts. Now when the agent checks "Amazon," it gets 4,102 real approvals and a 98.1% approval rate from government data, not my guess. This single change fixed three things at once: it made the tool real, made my grounding real, and made my evaluation honest.
+So I replaced it with the **real USCIS H-1B Employer Data Hub dataset (FY2026)**, 36,631 real employers with actual approval and denial counts. Now when the agent checks "Amazon," it gets 4,102 real approvals and a 98.1% approval rate from government data, not my guess. This single change fixed three things at once: it made the tool real, made my grounding real, and made my evaluation honest.
 
 ## What broke along the way (the honest part)
 - **CrewAI wouldn't install** on Python 3.14 in an earlier version of this project. I stopped fighting the framework and built the agent loop manually. Lesson: frameworks aren't worth it when they fight your environment.
@@ -68,7 +68,7 @@ So I replaced it with the **real USCIS H-1B Employer Data Hub dataset (FY2026)**
 - **Uploading a resume made results worse, not better.** This surprised me. The raw resume text was eating my token budget every loop, starving the actual job analysis. It's beneficial to know that more information does not mean that you will achieve higher accuracy. Rather, it could mean that it eats up a lot of your tokens then come up with inaccurate results cause they were already maxxed before it can give you good analysis.
 
 ## How I evaluated it
-I threw out my old evaluation. It scored 100%, but only because it tested the hardcoded list against itself — meaningless. I wrote a new evaluation (evaluation/eval_real.py) testing 10 real companies against known sponsorship reality. It scored **80% (8/10)**, and the two "failures" were actually the real data correcting my assumptions — Dice (a job board) genuinely files H-1Bs, which I hadn't expected. I'd rather show an honest 80% with real failures than a fake 100%.
+I threw out my old evaluation. It scored 100%, but only because it tested the hardcoded list against itself, meaningless. I wrote a new evaluation (evaluation/eval_real.py) testing 10 real companies against known sponsorship reality. It scored **80% (8/10)**, and the two "failures" were actually the real data correcting my assumptions, Dice (a job board) genuinely files H-1Bs, which I hadn't expected. I'd rather show an honest 80% with real failures than a fake 100%.
 
 ## What I'd fix with more time
 Filter out job-board aggregators so the agent surfaces direct employers; handle companies that file under different legal names (Coca-Cola problem); move the CSV into a database with quarterly auto-refresh; add salary data from DOL LCA filings
