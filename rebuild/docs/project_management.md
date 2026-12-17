@@ -25,7 +25,7 @@ Estimates are in hours. Actual hours are given only where they were measured; ea
 | 6 | Final report, slides, video | 6 | 1–17 Dec | Done 17 Dec |
 | | Total | 55 | | |
 
-The audit, traceability and build work packages (2.3, 2.4, 4.x) ran on 17 December in one focused session, with AI pair-programming assistance (Claude) under my direction. This was possible because the proposal and the October deck had already settled the requirements and design, the real USCIS file was already in the repository, and the assistant wrote code to the design while I made the decisions and checked the results. Effort hours were not logged at any stage, so estimates cannot be compared with actuals.
+The audit, traceability and build work packages (2.3, 2.4, 4.x) ran on 17 December in one focused session. This was possible because the proposal and the October deck had already settled the requirements and design, and the real USCIS file was already in the repository. Effort hours were not logged at any stage, so estimates cannot be compared with actuals.
 
 ## Schedule variance
 The proposal planned Phase 1 to close on 15 October. At the 22 October checkpoint it was two weeks late, and the revised plan moved Build and Verify to 9 November–4 December. That plan was not met either: the build moved to 17 December. A second slip should have triggered a replan with a protected build window, and it did not. This is the main project-management lesson (see the final report).

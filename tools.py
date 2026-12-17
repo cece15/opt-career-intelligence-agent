@@ -1,4 +1,5 @@
 import os
+import re
 import pandas as pd
 from tavily import TavilyClient
 from pypdf import PdfReader
@@ -33,7 +34,8 @@ def _load_h1b_data():
     df = pd.read_csv(_H1B_PATH, sep="\t", encoding="utf-16", low_memory=False)
     df.columns = [c.strip() for c in df.columns]
     for col in _APPROVAL_COLS + _DENIAL_COLS:
-        df[col] = pd.to_numeric(df[col], errors="coerce").fillna(0)
+        # USCIS writes counts over 999 with a comma ("1,323"); strip it before converting
+        df[col] = pd.to_numeric(df[col].astype(str).str.replace(",", "", regex=False), errors="coerce").fillna(0)
     return df
 
 
@@ -84,9 +86,11 @@ def check_sponsorship(company_name):
             "reason": "No company name provided."
         }
 
+    # match whole words only, so "Meta" no longer matches "METALS"
+    pattern = r"\b" + re.escape(query) + r"\b"
     hits = _H1B_DF[
         _H1B_DF[_EMP_COL].astype(str).str.upper().str.contains(
-            query, na=False, regex=False
+            pattern, na=False, regex=True
         )
     ]
 

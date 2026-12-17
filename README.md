@@ -1,5 +1,7 @@
 # OPT Career Intelligence Agent
 
+> **SE 511 rebuild (December 2026).** The [`rebuild/`](rebuild/) folder holds OPT Career Intelligence Agent 2.0: a tested, grounded rebuild of this app's sponsorship lookup, with requirements, design records, UML, an accuracy evaluation on the full USCIS file, and 68 automated tests. It started with an audit of this prototype, which found two data bugs that are now fixed here too (see "Audit and fixes" below).
+
 A job search assistant for international students on F-1 OPT and STEM OPT. It finds openings for your role and city, then checks each employer against the U.S. government's record of H-1B petitions, so you can see which companies have actually sponsored visas before you apply.
 
 Live app: https://opt-career-intelligence-agent.streamlit.app/
@@ -33,10 +35,19 @@ The first prompt only asked for matching jobs, and sponsorship never came up. Th
 
 ## Testing
 
-`evaluation/eval_real.py` checks `check_sponsorship` against 10 companies whose sponsorship record is known. It gets 8 of 10 right. Amazon (4,102 approvals), Microsoft (2,273) and Deloitte (1,359) are rated correctly. The two misses show real limits of looking companies up by name:
+`evaluation/eval_real.py` checks `check_sponsorship` against 10 companies whose sponsorship record is known. It gets 8 of 10 right. Amazon (6,536 approvals across its legal entities), Microsoft (2,273) and Deloitte (1,359) are rated correctly. The two misses show real limits of looking companies up by name:
 
-- Dice is a job board, so I expected no sponsorship, but it does file H-1B petitions (13 approvals). The tool was right and my expectation was wrong.
+- "Dice" now matches only DICE IT SOLUTIONS (8 approvals), an IT firm that is not the Dice job board. A name search cannot tell two companies with similar names apart, which is why the rebuild asks the user to choose.
 - Coca-Cola files under several legal entity names, so a search on the brand name finds only part of its record.
+
+## Audit and fixes (December 2026)
+
+Auditing this prototype on the real file for the SE 511 rebuild found two data bugs, both fixed in `tools.py`:
+
+- USCIS writes counts over 999 with a comma ("1,323"), and the lookup read those as zero. That dropped 9,501 petition decisions from six large sponsors; Apple Inc showed 1,059 approvals instead of 2,381.
+- Names were matched by substring, so "Meta" also counted metal companies and "GE" counted 2,493 rows. Lookups now match whole words.
+
+The full defect log is in [`rebuild/docs/defect_log.md`](rebuild/docs/defect_log.md).
 
 (`evaluation/results.json` holds the score from an earlier test against a hand-made list, which this file replaced.)
 

@@ -28,4 +28,9 @@ No API keys are needed. Set `GROQ_API_KEY` to try the optional model parser.
 ## Limits
 Only FY2026 is loaded. The sample was checked against an independent recount of the file, not by hand on the USCIS website. USCIS does not state the release quarter in the file. Brands with several legal entities (Amazon has nine) are shown separately and not added together.
 
-MIT License. The June 2026 prototype and its history are kept unchanged.
+The June 2026 prototype and its history are kept one folder up; its two data bugs found by the audit (D-01, D-02) were fixed there on 17 December 2026.
+
+## Author
+Cynthia Mutua, CIS 611/SE 511, Grand Valley State University, Fall 2026. MIT License.
+
+Acknowledgement: developed with AI pair-programming assistance (Claude, Anthropic). Requirements, design decisions and verification by the author.
