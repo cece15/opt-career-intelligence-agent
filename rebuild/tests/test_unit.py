@@ -97,7 +97,14 @@ def test_fr3_rank_orders_by_approvals_and_reports_unknowns(small):
 def test_every_answer_has_a_citation(small):
     for q in ["Meta", "Rank Meta Platforms, Beta Health", "Top 5 sponsors in Michigan", "Will I get selected?", "hello there friend how are you today"]:
         a = small.ask(q)
-        assert a.citation.startswith("Source: USCIS H-1B Employer Data Hub") and "SHA-256" in a.citation
+        assert a.citation.startswith("Source: USCIS H-1B Employer Data Hub")
+        assert "FY2026" in a.citation and "SHA-256" in a.citation and "fixture.csv" in a.citation
+        check_grounding(a.text, a.allowed_numbers)  # every answer kind passes the grounding check
+
+
+def test_lookup_and_rank_citations_give_row_counts(small):
+    assert "source row" in small.ask("Meta Platforms").citation
+    assert "source row" in small.ask("Rank Meta Platforms, Beta Health").citation
 
 
 # ---------- Grounding (FR-4, NFR-2, ADR-001) ----------

@@ -8,7 +8,7 @@ A grounded rebuild of the H-1B sponsorship lookup in the prototype one folder up
 ```
 pip install -r rebuild/requirements.txt
 streamlit run rebuild/app.py        # web interface
-cd rebuild && python -m pytest -q   # 67 tests
+cd rebuild && python -m pytest -q   # 68 tests
 python evaluation/run_evaluation.py # accuracy evaluation
 ```
 No API keys are needed. Set `GROQ_API_KEY` to try the optional model parser.
@@ -20,7 +20,7 @@ No API keys are needed. Set `GROQ_API_KEY` to try the optional model parser.
 - `docs/` requirements, defect log, ADRs, traceability, UML (`docs/uml`), project management, backlog
 
 ## Results (17 December 2026)
-- 67 of 67 tests pass.
+- 68 of 68 tests pass, locally and in GitHub Actions.
 - Independent recount: 0 mismatches across all 32,838 employers; every one of 36,631 rows accounted for.
 - Stratified sample of 50 employers: 50 agree (100%).
 - Median answer time 12.1 ms, 95th percentile 29.5 ms.

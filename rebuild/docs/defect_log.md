@@ -10,7 +10,7 @@ Audited 17 December 2026 against `tools.py`, `app.py` and `evaluation/` at commi
 | D-04 | The language model writes the final numbers. | The agent's table is generated text; nothing checks it against the tool output. | High | Grounding check on every answer (FR-4, ADR-001) |
 | D-05 | No citation of file or release. | Answers say "FY2026" only. | Medium | Citation with file, SHA-256 and date added (FR-5, NFR-4) |
 | D-06 | The evaluation measured expectations, not data. | README treats "Dice: 13 approvals" as a correct finding; 5 of those 13 come from CODICE, ICODICE and ICE DATA INDICES (D-01). DICE IT SOLUTIONS alone has 8. `results.json` still reports an old 100% score. | Medium | Independent recount and stratified sample (NFR-1) |
-| D-07 | No automated tests. | No test files; nothing runs on commit. | Medium | 67 pytest tests and a CI workflow (NFR-6) |
+| D-07 | No automated tests. | No test files; nothing runs on commit. | Medium | 68 pytest tests and a CI workflow (NFR-6) |
 | D-08 | Strategy advice drifts into immigration advice. | The system prompt asks the model to advise on cap-exempt paths and OPT timing. | Medium | Scope guard declines legal and personal-case questions (FR-7) |
 | D-09 | Résumé text (up to 10,000 characters) is sent to an external model. | `analyze_resume` output goes into the prompt. | Medium | Rebuild stores and sends no personal data (NFR-5) |
 | D-10 | App crashes without API keys. | `st.secrets[...]` with no fallback. | Low | Rebuild runs with no keys; the language model is optional |

@@ -1,7 +1,7 @@
 # Project management
 
 ## Process
-Agile with a Kanban board: a living backlog, a work-in-progress limit of two items, and a review at each course checkpoint. One practice from the V-Model: each requirement is written with the test that verifies it.
+Planned: Agile with a Kanban board, a work-in-progress limit of two items, and a review at each course checkpoint. In practice the requirement-with-test pairing was kept, but the board, weekly effort log and cycle-time measurement were not (SC-5). One practice from the V-Model: each requirement is written with the test that verifies it.
 
 ## Work breakdown structure, estimates and status
 
@@ -19,16 +19,16 @@ Estimates are in hours. Actual hours are given only where they were measured; ea
 | 4.1 | Adapter, Normalizer, Repository | 6 | 6–30 Nov | Done 17 Dec |
 | 4.2 | Engine, Router, parsers, Composer | 6 | 6–30 Nov | Done 17 Dec |
 | 4.3 | Web interface | 2 | 6–30 Nov | Done 17 Dec |
-| 4.4 | Tests and CI | 5 | 6–30 Nov | Done 17 Dec (67 tests) |
+| 4.4 | Tests and CI | 5 | 6–30 Nov | Done 17 Dec (68 tests) |
 | 4.5 | Accuracy evaluation | 6 | 6–30 Nov | Done 17 Dec (recount + sample of 50) |
 | 5 | Progress presentation | 3 | 22 Oct | Done 22 Oct |
 | 6 | Final report, slides, video | 6 | 1–17 Dec | Done 17 Dec |
 | | Total | 55 | | |
 
-The design and build work packages (2.3, 2.4, 4.x) ran on 17 December in one focused session, measured at about four hours from first commit to final test run. That is well under the 30 hours estimated for them, for two reasons: the proposal and October deck had already settled the design, and the real USCIS file was already in the repository.
+The audit, traceability and build work packages (2.3, 2.4, 4.x) ran on 17 December in one focused session, with AI pair-programming assistance (Claude) under my direction. This was possible because the proposal and the October deck had already settled the requirements and design, the real USCIS file was already in the repository, and the assistant wrote code to the design while I made the decisions and checked the results. Effort hours were not logged at any stage, so estimates cannot be compared with actuals.
 
 ## Schedule variance
 The proposal planned Phase 1 to close on 15 October. At the 22 October checkpoint it was two weeks late, and the revised plan moved Build and Verify to 9 November–4 December. That plan was not met either: the build moved to 17 December. A second slip should have triggered a replan with a protected build window, and it did not. This is the main project-management lesson (see the final report).
 
 ## Tracking
-Progress is tracked in `docs/backlog.md`, which lists every backlog item with its status. Git history records the dates.
+Progress is tracked in `docs/backlog.md`, which lists every backlog item with its status and date. The rebuild itself was committed on 17 December.

@@ -3,7 +3,7 @@
 Status: accepted, 17 December 2026
 
 ## Context
-USCIS identifies petitioners by a name spelling and only the last four digits of the tax ID. In the FY2026 file, 33,586 published names share 9,630 distinct last-four values, so the digits alone collide constantly. Some names appear with more than one tax ID (META PLATFORMS INC appears with three).
+USCIS identifies petitioners by a name spelling and only the last four digits of the tax ID. In the FY2026 file, 33,586 published names share 9,630 distinct last-four values, so the digits alone collide constantly. Some names appear with more than one tax ID: META PLATFORMS INC has rows under two tax IDs and one row with no tax ID published, so the tool shows three petitioner records.
 
 ## Options
 1. Substring of the name (prototype, D-01).

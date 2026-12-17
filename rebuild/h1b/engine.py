@@ -168,7 +168,7 @@ class QueryRouter:
         f = Filters(spec.fiscal_year, spec.state, spec.naics_sector)
         if spec.intent == "out_of_scope":
             text = f"I can't answer that. {spec.reason} {REFERRAL}"
-            return Answer(text, self.engine.citation(), "out_of_scope")
+            return self.engine._finish(Answer(text, self.engine.citation(), "out_of_scope"), [])
         if spec.intent == "lookup":
             return self.engine.lookup(spec.employers[0], f)
         if spec.intent == "rank":
@@ -177,8 +177,8 @@ class QueryRouter:
             return self.engine.top(f, spec.limit)
         text = ("I can look up an employer (\"Does Microsoft sponsor?\"), rank a list "
                 "(\"Rank Google, Meta Platforms and Oracle America\"), or list top employers "
-                "(\"Top 10 sponsors in Michigan in healthcare\").")
-        return Answer(text, self.engine.citation(), "unknown")
+                "(\"Top sponsors in Michigan in healthcare\").")
+        return self.engine._finish(Answer(text, self.engine.citation(), "unknown"), [])
 
 
 def compose_with_model(answer: Answer, phrase) -> Answer:
