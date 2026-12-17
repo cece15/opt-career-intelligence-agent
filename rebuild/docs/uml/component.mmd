@@ -1,0 +1,14 @@
+flowchart LR
+  subgraph Q[Query path]
+    UI[Web UI<br/><i>Streamlit</i>] --> R[Query Router<br/><i>Strategy</i>]
+    R -->|plain language| P[Question Parser<br/><i>rule-based or Groq</i>]
+    P -->|validated QuerySpec| R
+    R -->|QuerySpec| E[Query Engine]
+    E --> REP[Employer Repository<br/><i>Repository</i>]
+    E --> C[Answer Composer<br/><i>grounding check</i>]
+    SG[Scope Guard] -.-> P
+  end
+  subgraph I[Ingestion path]
+    F[(USCIS Data Hub file)] --> AD[USCIS File Adapter<br/><i>Adapter</i>] --> N[Employer Normalizer] --> REP
+  end
+  REP --> DB[(DuckDB in memory)]

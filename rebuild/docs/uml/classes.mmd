@@ -1,0 +1,73 @@
+classDiagram
+  direction LR
+  class QueryRouter {
+    +ask(question) Answer
+    +run(spec) Answer
+  }
+  class QuestionParser {
+    <<interface>>
+    +parse(question) QuerySpec
+  }
+  class RuleBasedParser
+  class GroqParser
+  class QuerySpec {
+    intent
+    employers
+    state
+    naics_sector
+    fiscal_year
+    limit
+    +validate()
+  }
+  class QueryEngine {
+    +lookup(name, filters) Answer
+    +rank(names, filters) Answer
+    +top(filters, n) Answer
+    +citation() str
+  }
+  class EmployerRepository {
+    +search(name) Employer[]
+    +summary(ids, filters) dict
+    +top_employers(filters, n)
+  }
+  class Employer {
+    employer_id
+    display_name
+    tax_id_last4
+    aliases
+    locations
+  }
+  class FilingRow {
+    line
+    fiscal_year
+    employer_name
+    tax_id_last4
+    naics, city, state, zip
+    counts[12]
+  }
+  class SourceFile {
+    file_name
+    sha256
+    fiscal_years
+    row_count
+  }
+  class USCISFileAdapter {
+    +load() SourceFile, FilingRow[]
+  }
+  class Answer {
+    text
+    citation
+    allowed_numbers
+  }
+  QuestionParser <|.. RuleBasedParser
+  QuestionParser <|.. GroqParser
+  QueryRouter --> QuestionParser
+  QueryRouter --> QueryEngine
+  QuestionParser ..> QuerySpec
+  QueryEngine --> EmployerRepository
+  QueryEngine ..> Answer
+  EmployerRepository "1" o-- "*" Employer
+  Employer "1" o-- "*" FilingRow
+  USCISFileAdapter ..> FilingRow
+  USCISFileAdapter ..> SourceFile
+  EmployerRepository --> SourceFile

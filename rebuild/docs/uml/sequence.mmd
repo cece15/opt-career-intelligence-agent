@@ -1,0 +1,22 @@
+sequenceDiagram
+  actor S as Student
+  participant UI as Web UI
+  participant R as Query Router
+  participant P as Parser
+  participant E as Query Engine
+  participant Rep as Repository
+  participant C as Composer
+  S->>UI: "Rank Google LLC, Apple Inc and Oracle America"
+  UI->>R: ask(question)
+  R->>P: parse(question)
+  P->>P: scope guard
+  P-->>R: QuerySpec(intent=rank, employers=[3]) validated
+  R->>E: rank(employers, filters)
+  E->>Rep: search(name) for each
+  Rep-->>E: matching employers
+  E->>Rep: summary(employer_id, filters)
+  Rep-->>E: counts by category (SQL)
+  E->>C: draft answer + allowed numbers
+  C->>C: grounding check: every number in text must be in the records
+  C-->>UI: answer + citation (file, SHA-256, rows)
+  UI-->>S: ranked list with source

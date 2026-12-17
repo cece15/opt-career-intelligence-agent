@@ -1,0 +1,167 @@
+{
+  "data_file_sha256": "a3ec03d328107aaf586bb42bf59ded13381d572ab546de98b1180919ebbe64b1",
+  "rows": 36631,
+  "employers": 32838,
+  "suppressed_rows": 3,
+  "build_seconds": 1.5,
+  "oracle": {
+    "employers_checked": 32838,
+    "mismatches": 0,
+    "all_rows_accounted_for": true
+  },
+  "sample_50": {
+    "size": 50,
+    "agree": 50,
+    "agreement_pct": 100.0,
+    "by_stratum": {
+      "large counts written with a comma": 6,
+      "several locations": 11,
+      "several published spellings": 11,
+      "last four tax digits shared with another employer": 11,
+      "single row, small employer": 11
+    }
+  },
+  "prototype_vs_rebuild": [
+    {
+      "query": "Meta",
+      "prototype_entities": 74,
+      "prototype_approvals": 1714,
+      "rebuild_result": "choose",
+      "rebuild_employers_matched": 9,
+      "rebuild_approvals": null,
+      "rebuild_employer": null
+    },
+    {
+      "query": "GE",
+      "prototype_entities": 2493,
+      "prototype_approvals": 9364,
+      "rebuild_result": "choose",
+      "rebuild_employers_matched": 16,
+      "rebuild_approvals": null,
+      "rebuild_employer": null
+    },
+    {
+      "query": "Intel",
+      "prototype_entities": 134,
+      "prototype_approvals": 774,
+      "rebuild_result": "lookup",
+      "rebuild_employers_matched": 4,
+      "rebuild_approvals": 293,
+      "rebuild_employer": "INTEL CORPORATION"
+    },
+    {
+      "query": "Ford",
+      "prototype_entities": 81,
+      "prototype_approvals": 792,
+      "rebuild_result": "choose",
+      "rebuild_employers_matched": 7,
+      "rebuild_approvals": null,
+      "rebuild_employer": null
+    },
+    {
+      "query": "Apple",
+      "prototype_entities": 16,
+      "prototype_approvals": 1080,
+      "rebuild_result": "lookup",
+      "rebuild_employers_matched": 8,
+      "rebuild_approvals": 2381,
+      "rebuild_employer": "APPLE INC"
+    },
+    {
+      "query": "Amazon",
+      "prototype_entities": 24,
+      "prototype_approvals": 4102,
+      "rebuild_result": "choose",
+      "rebuild_employers_matched": 9,
+      "rebuild_approvals": null,
+      "rebuild_employer": null
+    },
+    {
+      "query": "Dice",
+      "prototype_entities": 5,
+      "prototype_approvals": 13,
+      "rebuild_result": "lookup",
+      "rebuild_employers_matched": 1,
+      "rebuild_approvals": 8,
+      "rebuild_employer": "DICE IT SOLUTIONS LLC DBA TECHPROJECTS"
+    },
+    {
+      "query": "Visa",
+      "prototype_entities": 12,
+      "prototype_approvals": 312,
+      "rebuild_result": "choose",
+      "rebuild_employers_matched": 4,
+      "rebuild_approvals": null,
+      "rebuild_employer": null
+    },
+    {
+      "query": "Target",
+      "prototype_entities": 10,
+      "prototype_approvals": 70,
+      "rebuild_result": "choose",
+      "rebuild_employers_matched": 5,
+      "rebuild_approvals": null,
+      "rebuild_employer": null
+    },
+    {
+      "query": "Epic",
+      "prototype_entities": 18,
+      "prototype_approvals": 44,
+      "rebuild_result": "choose",
+      "rebuild_employers_matched": 11,
+      "rebuild_approvals": null,
+      "rebuild_employer": null
+    },
+    {
+      "query": "Microsoft",
+      "prototype_entities": 2,
+      "prototype_approvals": 2273,
+      "rebuild_result": "lookup",
+      "rebuild_employers_matched": 1,
+      "rebuild_approvals": 2273,
+      "rebuild_employer": "MICROSOFT CORPORATION"
+    },
+    {
+      "query": "Google",
+      "prototype_entities": 5,
+      "prototype_approvals": 1904,
+      "rebuild_result": "lookup",
+      "rebuild_employers_matched": 2,
+      "rebuild_approvals": 1903,
+      "rebuild_employer": "GOOGLE LLC"
+    },
+    {
+      "query": "Oracle",
+      "prototype_entities": 4,
+      "prototype_approvals": 1129,
+      "rebuild_result": "choose",
+      "rebuild_employers_matched": 3,
+      "rebuild_approvals": null,
+      "rebuild_employer": null
+    },
+    {
+      "query": "Apple Inc",
+      "prototype_entities": 4,
+      "prototype_approvals": 1059,
+      "rebuild_result": "lookup",
+      "rebuild_employers_matched": 8,
+      "rebuild_approvals": 2381,
+      "rebuild_employer": "APPLE INC"
+    },
+    {
+      "query": "Microsoft Corporation",
+      "prototype_entities": 2,
+      "prototype_approvals": 2273,
+      "rebuild_result": "lookup",
+      "rebuild_employers_matched": 1,
+      "rebuild_approvals": 2273,
+      "rebuild_employer": "MICROSOFT CORPORATION"
+    }
+  ],
+  "latency_ms": {
+    "n": 140,
+    "median": 12.1,
+    "p95": 29.5,
+    "max": 36.7
+  }
+}
