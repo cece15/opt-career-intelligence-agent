@@ -14,7 +14,7 @@ Requirement → design element → test → result. Test names are in `rebuild/t
 | NFR-1 Accuracy | Whole pipeline | `evaluation/run_evaluation.py` (oracle + sample), `test_real_totals_equal_the_raw_file` | 0 mismatches / 32,838; 50/50 |
 | NFR-2 Grounding | `check_grounding` on every answer | as FR-4 | Pass |
 | NFR-3 Performance | In-memory DuckDB, token index | `test_nfr3_lookup_latency`, evaluation latency | p95 29.5 ms |
-| NFR-4 Freshness | `SourceFile.sha256`, `retrieved_note` | `test_adapter_records_checksum_and_years` | Partly met |
+| NFR-4 Freshness | `SourceFile.sha256`, `retrieved_note` | `test_adapter_records_checksum_and_years`, `test_every_answer_has_a_citation` | Pass |
 | NFR-5 Privacy | No accounts; nothing written or logged | `test_nfr5_no_file_writes_or_logging_in_package` | Pass |
 | NFR-6 Maintainability | `.github/workflows/rebuild-tests.yml` | GitHub Actions run on every push (a check, not a test) | First run passed |
 | Adapter robustness (ADR-003) | `USCISFileAdapter` | `test_adapter_rejects_unknown_layout`, `test_real_file_loads_every_row` | Pass |

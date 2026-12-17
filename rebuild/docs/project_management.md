@@ -31,4 +31,4 @@ The audit, traceability and build work packages (2.3, 2.4, 4.x) ran on 17 Decemb
 The proposal planned Phase 1 to close on 15 October. At the 22 October checkpoint it was two weeks late, and the revised plan moved Build and Verify to 9 November–4 December. That plan was not met either: the build moved to 17 December. A second slip should have triggered a replan with a protected build window, and it did not. This is the main project-management lesson (see the final report).
 
 ## Tracking
-Progress is tracked in `docs/backlog.md`, which lists every backlog item with its status and date. The rebuild itself was committed on 17 December.
+Progress is tracked on a GitHub Projects board built from `docs/backlog.md` (20 items with status and dates). The schedule is shown in `docs/gantt.png`, and the 17 December session is logged in `docs/effort_log.md`.
